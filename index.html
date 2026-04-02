@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD. BERKAH DWI PUTRA - Jeruk Nipis, Lemon, Sambal (Limou)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,211,102,0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(40,167,69,0.9), rgba(32,201,151,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect fill="%23e8f5e8" width="1000" height="600"/><circle fill="%2328a745" opacity="0.3" cx="200" cy="200" r="100"/><circle fill="%2320c997" opacity="0.2" cx="800" cy="300" r="150"/><circle fill="%23ffc107" opacity="0.4" cx="500" cy="400" r="80"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 150px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.6);
+        }
+
+        .btn-secondary {
+            background: #ffc107;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(255,193,7,0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,193,7,0.6);
+        }
+
+        /* Promo Section */
+        .promo {
+            background: white;
+            padding: 60px 0;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .promo-card {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #28a745;
+        }
+
+        .promo-card h3 {
+            color: #28a745;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .discount {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* Products */
+        .products {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #28a745;
+            margin-bottom: 60px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #ff6b35;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Floating WhatsApp */
+        .float-whatsapp {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .float-whatsapp:hover {
+            text-decoration: none;
+            color: #FFF;
+            background-color: #1ebe57;
+        }
+
+        @keyframes float {
+            0% { box-shadow: 0 5px 15px 0px rgba(0,0,0,.4); transform: translatey(0px); }
+            50% { box-shadow: 0 15px 25px 0px rgba(0,0,0,.5); transform: translatey(-10px); }
+            100% { box-shadow: 0 5px 15px 0px rgba(0,0,0,.4); transform: translatey(0px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🍋 UD. BERKAH DWI PUTRA</div>
+            <a href="https://wa.me/628578457195?text=Saya%20mau%20pesan%20jeruk%20nipis/lemon" class="whatsapp-btn" target="_blank">
+                📱 Chat WA
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🍋 JERUK NIPIS • LEMON • SAMBAL (LIMOU) 🍋</h1>
+            <p>Kualitas Terbaik Langsung dari Kebun</p>
+            <div class="cta-buttons">
+                <a href="#products" class="btn btn-primary">🛒 Lihat Produk</a>
+                <a href="https://wa.me/6285784573195?text=Hi%20admin,%20saya%20ingin%20pesan%20jeruk%20nipis" class="btn btn-secondary" target="_blank">
+                    📲 Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Section -->
+    <section class="promo">
+        <div class="container">
+                <div class="promo-card">
+                    <div class="discount">GRATIS ONGKIR</div>
+                    <h3>Free Ongkir 30kg</h3>
+                    <p>Wilayah Jawa Timur</p>
+                </div>
+                <div class="promo-card">
+                    <div class="discount">PESAN SEKARANG</div>
+                    <h3>Chat WhatsApp</h3>
+                    <p>Bisa chat kapan saja!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">📦 PRODUK KAMI</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🍋</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Jeruk Nipis</h3>
+                        <div class="product-price">
+                            Rp 15.000 <span class="old-price"></span>
+                        </div>
+                        <p>Per kg - Fresh dari kebun</p>
+                        <a href="https://wa.me/6285784573195?text=Saya%20mau%20pesan%20Jeruk%20Nipis" class="btn btn-primary" style="width:100%; margin-top:15px;" target="_blank">Pesan</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍈</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Jeruk Lemon</h3>
+                        <div class="product-price">
+                            Rp 24.000 <span class="old-price"></span>
+                        </div>
+                        <p>Per kg - Kualitas premium</p>
+                        <a href="https://wa.me/6285784573195?text=Saya%20mau%20pesan%20Jeruk%20Lemon" class="btn btn-primary" style="width:100%; margin-top:15px;" target="_blank">Pesan</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍊</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Jeruk Sambel/Limau</h3>
+                        <div class="product-price">
+                            Rp 28.000 <span class="old-price"></span>
+                        </div>
+                        <p>Per kg - Siap pakai</p>
+                        <a href="https://wa.me/6285784573195?text=Saya%20mau%20pesan%20Jeruk%20Sambel" class="btn btn-primary" style="width:100%; margin-top:15px;" target="_blank">Pesan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+        <div class="container">
+            <h2>📲 PESAN SEKARANG VIA WHATSAPP</h2>
+            <p>Klik tombol di bawah untuk chat langsung!</p>
+            <div style="margin-top: 30px;">
+                <a href="https://wa.me/6285784573195?text=Hi%20admin%20UD%20Berkah%20Dwi%20Putra,%20saya%20ingin%20pesan%20jeruk" class="btn btn-secondary" style="font-size:1.3rem; padding:20px 40px;" target="_blank">
+                    💬 CHAT WHATSAPP
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; UD. BERKAH DWI PUTRA. Semua hak dilindungi. 
+            <br>Diskon 20% • Gratis Ongkir 30kg Jawa Timur</p>
+        </div>
+    </footer>
+<!-- Contact Info Section -->
+<section class="contact-info">
+    <div class="container">
+        <h2 class="section-title" style="color: #333;">📍 INFORMASI KONTAK</h2>
+        <div class="contact-grid">
+            <div class="info-card">
+                <span class="info-icon">📍</span>
+                <h3 class="info-title">Alamat Lengkap</h3>
+                <p class="info-text">
+                    UD. BERKAH DWI PUTRA<br>
+                    Stand Lapak P. KUS<br>
+                    Lantai 1 Pasar Keputran Utara<br>
+                    Kota Surabaya, Jawa Timur
+                </p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">📞</span>
+                <h3 class="info-title">Telepon</h3>
+                <p class="info-text">
+                    <strong>0857-8457-3195</strong><br>
+                    <small>24 Jam Siap Melayani</small>
+                </p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">💬</span>
+                <h3 class="info-title">WhatsApp</h3>
+                <p class="info-text">
+                    Chat Langsung<br>
+                    <strong>Klik Tombol WA</strong><br>
+                    Respon Cepat < 5 Menit
+                </p>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🚚</span>
+                <h3 class="info-title">Pengiriman</h3>
+                <p class="info-text">
+                    ✅ Gratis Ongkir 30kg<br>
+                    ✅ Jawa Timur<br>
+                    ✅ Ekspedisi Terpercaya
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6285784573195?text=Saya%20ingin%20pesan%20jeruk%20nipis/lemon/limau" class="float-whatsapp" target="_blank">
+        💬
+    </a>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // WhatsApp click animation
+        document.querySelectorAll('.whatsapp-btn, .float-whatsapp').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Ganti dengan nomor WA Anda
+                const phoneNumber = '085784573195'; // GANTI INI DENGAN NOMOR WA ANDA
+                const message = encodeURIComponent('Halo admin UD. Berkah Dwi Putra! Saya ingin pesan jeruk nipis/lemon/limau 😊');
+                window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
